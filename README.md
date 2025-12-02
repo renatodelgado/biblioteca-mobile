@@ -1,75 +1,173 @@
 # Biblioteca Mobile
 
-Projeto de frontend para a disciplina **Coding Mobile** (Prof. Geraldo Júnior). Aplicativo móvel criado com Expo + React Native + TypeScript para gerenciar uma pequena biblioteca: listar, criar, editar e excluir livros.
+Frontend desenvolvido para a disciplina **Coding Mobile** (Prof. Geraldo Júnior).  
+Aplicativo criado com **Expo + React Native + TypeScript** para listar, cadastrar, editar e excluir livros consumindo a API do backend.
 
-**Resumo**
-- **Objetivo**: Implementar a interface móvel do sistema de biblioteca (consumo de API REST).
-- **Autoria**: Código desenvolvido por Renato Delgado para a disciplina Coding Mobile (Prof. Geraldo Júnior).
+---
 
-**Tecnologias**
-- **Framework**: `Expo` (React Native)
-- **Linguagem**: `TypeScript`
-- **Roteamento**: `expo-router` com `typedRoutes` (configuração em `app.json`)
-- **Gerenciamento de assets**: pasta `assets` (imagens, fontes)
-- **HTTP / API**: `fetch` nativo via `api/cliente.ts`
+## Resumo
 
-**Principais dependências (frontend)**
-- `expo` / `expo-router` / `react-native` / `react` — núcleo do app
-- TypeScript — tipagem estática
+- **Objetivo:** Criar a interface mobile completa do sistema de biblioteca.  
+- **Autor:** Renato Delgado  
+- **Stack:** Expo, React Native, TypeScript, Expo Router.
 
-**Estrutura de pastas**
-- **`app/`**: Diretório de rotas do Expo Router (páginas, layouts e modal). Contém:
-  - `app/_layout.tsx` — layout principal
-  - `app/(tabs)/` — rotas com abas: `index.tsx`, `add.tsx`, `sobre.tsx` e `_layout.tsx`
-- **`api/`**: Chamadas à API REST
-  - `api/cliente.ts` — funções `getLivros`, `createLivro`, `updateLivro`, `deleteLivro` e URL base da API
-- **`components/`**: Componentes reutilizáveis da UI
-  - `LivroCard.tsx`, `LivroForm.tsx`.
-- **`types/`**
-  - `livro.ts` — definição da interface `Livro`
+---
 
-**Arquitetura & Fluxo**
-- A camada de UI consome a API via `api/cliente.ts`. Os componentes em `components/` são usados nas telas definidas em `app/`.
-- Rotas e navegação são gerenciadas por `expo-router`; a pasta `app/` representa diretamente as rotas do aplicativo.
+## Tecnologias Utilizadas
 
-**Screenshots**
-### Home
+- **Framework:** Expo (React Native)
+- **Linguagem:** TypeScript
+- **Navegação:** `expo-router` com `typedRoutes`
+- **HTTP:** `fetch` via `api/cliente.ts`
+
+---
+
+## Principais Dependências
+
+| Categoria | Pacotes |
+|----------|---------|
+| Core | `expo`, `react-native`, `react` |
+| Navegação | `expo-router` |
+| Tipagem | `typescript` |
+
+---
+
+## Estrutura de Pastas
+
+```
+app/
+ ├─ _layout.tsx
+ ├─ (tabs)/
+ │    ├─ _layout.tsx
+ │    ├─ index.tsx       # Home
+ │    ├─ add.tsx         # Criar livro
+ │    └─ sobre.tsx       # Sobre o app
+
+api/
+ └─ cliente.ts           # Funções HTTP e API_URL
+
+components/
+ ├─ LivroCard.tsx
+ └─ LivroForm.tsx
+
+types/
+ └─ livro.ts             # Interface Livro
+```
+
+---
+
+## Arquitetura & Fluxo
+
+A navegação segue o padrão do **Expo Router**, usando a pasta `app/` como estrutura de rotas.  
+O consumo da API ocorre exclusivamente via **`api/cliente.ts`**, que centraliza:
+
+- `getLivros()`
+- `createLivro()`
+- `updateLivro()`
+- `deleteLivro()`
+
+---
+
+## Configuração da API (IMPORTANTE)
+
+O aplicativo usa uma URL base configurada em:
+
+```
+api/cliente.ts
+```
+
+### Para que o app funcione no dispositivo físico ou emulador do Expo:
+
+Você **deve colocar o IPv4 da sua máquina** como base da API.
+
+Exemplo:
+
+```ts
+export const API_URL = "http://192.168.0.53:3333";
+```
+
+Para descobrir seu IPv4 no Windows:
+
+```powershell
+ipconfig
+```
+
+Procure por **Endereço IPv4**.
+
+**Se o IP estiver errado, o app não conseguirá se conectar ao backend.**
+
+---
+
+## Rotas Consumidas pelo App
+
+| Método | Rota           | Descrição               |
+|--------|----------------|-------------------------|
+| GET    | `/livros`      | Lista todos os livros   |
+| GET    | `/livros/:id`  | Obtém um livro          |
+| POST   | `/livros`      | Cadastra um livro       |
+| PUT    | `/livros/:id`  | Atualiza um livro       |
+| DELETE | `/livros/:id`  | Remove um livro         |
+
+---
+
+## Screenshots
+
+### Home  
 <img src="./screenshots/home.jpg" width="300" />
 
-### Editar livro
+### Editar livro  
 <img src="./screenshots/patch.jpg" width="300" />
 
-### Novo livro
+### Novo livro  
 <img src="./screenshots/post.jpg" width="300" />
 
-### Sobre o App
+### Sobre o App  
 <img src="./screenshots/about.jpg" width="300" />
 
-**Configuração da API**
-- A URL base da API está definida em `api/cliente.ts` (por exemplo: `http://192.168.0.53:3333/api/livros`).
-- Se for necessário usar outro host (emulador/real device/servidor remoto), atualize `API_URL` em `api/cliente.ts` para o endereço correto do servidor.
+---
 
-**Como rodar (desenvolvimento)**
-1. Instale dependências
+## Como Rodar o Projeto
+
+### 1. Instale as dependências
+
 ```powershell
 yarn install
 ```
-2. Inicie o Metro/Expo
+
+### 2. Inicie o Metro/Expo
+
 ```powershell
 yarn expo start -c
 ```
-3. Abra no dispositivo ou emulador (QR code / opções do Expo DevTools).
 
-Observação: se estiver testando em dispositivo físico na mesma rede, verifique a `API_URL` em `api/cliente.ts` apontando para o IP do computador que executa o servidor backend (ex.: `192.168.x.x`).
+### 3. Abra o app no celular ou emulador  
+Use o QR Code do Expo DevTools.
 
-**Scripts úteis**
-- `yarn expo start --clear` — inicia o servidor de desenvolvimento com cache limpo
+### Lembre-se
 
-**Pontos importantes**
-- Projeto implementado em TypeScript com rotas tipadas (`expo-router` + `typedRoutes` habilitado em `app.json`).
-- A comunicação com backend usa `fetch` e trata respostas/erros em `api/cliente.ts` (mensagens amigáveis de erro já preparadas).
-- UI modularizada em componentes reutilizáveis dentro de `components/`.
+- Seu backend **deve estar rodando**.
+- O celular e o computador precisam estar na **mesma rede Wi‑Fi**.
+- Confirme se `API_URL` aponta para o **IPv4 correto**.
 
-**Sobre / Créditos**
-- Disciplina: Coding Mobile — Prof. Geraldo Júnior
-- Autor: Renato Delgado, aluno do 3° período do curso de Análise e Desenvolvimento de Sistemas da Faculdade Senac Pernambuco
+---
+
+## Scripts Úteis
+
+```bash
+yarn expo start --clear
+```
+
+---
+
+## Pontos Importantes
+
+- Projeto usa `expo-router` com rotas tipadas.
+- API centralizada com tratamento de erros.
+- UI modularizada com componentes reutilizáveis.
+
+---
+
+## Créditos
+
+- Disciplina: **Coding Mobile** — Prof. Geraldo Júnior  
+- Autor: **Renato Delgado**, 3º período — ADS — Faculdade Senac Pernambuco  
