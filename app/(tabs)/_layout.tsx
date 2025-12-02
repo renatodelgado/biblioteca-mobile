@@ -1,57 +1,59 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+import { Tabs, useRouter } from "expo-router";
+import { HouseIcon, InfoIcon, PlusCircleIcon } from "phosphor-react-native";
+import { useColorScheme } from "react-native";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const isDark = colorScheme === "dark";
+  const router = useRouter();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        headerShown: false,
+        tabBarActiveTintColor: "#3b82f6",
+        tabBarInactiveTintColor: isDark ? "#9ca3af" : "#6b7280",
+        tabBarStyle: {
+          backgroundColor: isDark ? "#111827" : "#ffffff",
+          borderTopWidth: 1,
+          borderTopColor: isDark ? "#374151" : "#e5e7eb",
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
+          title: "Livros",
+          tabBarIcon: ({ focused }) => (
+            <HouseIcon size={28} weight={focused ? "fill" : "regular"} color={focused ? "#3b82f6" : "#94a3b8"} />
           ),
         }}
       />
+
       <Tabs.Screen
-        name="two"
+        name="add"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: "Adicionar",
+          href: null, // remove da navegação
+          tabBarIcon: ({ focused }) => (
+            <PlusCircleIcon size={36} weight="fill" color={focused ? "#3b82f6" : "#94a3b8"} />
+          ),
+        }}
+        listeners={{
+          tabPress: (e) => {
+            e.preventDefault();
+            router.push("/add");
+          },
+        }}
+      />
+
+      <Tabs.Screen
+        name="sobre"
+        options={{
+          title: "Sobre",
+          tabBarIcon: ({ focused }) => (
+            <InfoIcon size={28} weight={focused ? "fill" : "regular"} color={focused ? "#3b82f6" : "#94a3b8"} />
+          ),
         }}
       />
     </Tabs>
